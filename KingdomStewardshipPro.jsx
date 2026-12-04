@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import GrantsTab from './src/GrantsTab';
 
 // ============ CONFIG ============
-// IMPORTANT: Set up a NEW Supabase project for this app — separate from Kingdom Wealth Builders
-const SUPABASE_URL = "https://lmugkdwjijhmjhlqnmyk.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxtdWdrZHdqaWpobWpobHFubXlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzMTk1NzgsImV4cCI6MjA5Mzg5NTU3OH0.t0dAM7qV9Q3tHV1O7mjpPyJ03jxdzxrqJOiQLS2Yb5Q";
+// Yona Build Standards: settings live in Vercel → Settings → Environment Variables, not in code.
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+if (!SUPABASE_URL || !SUPABASE_KEY) console.error("Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY in Vercel environment variables.");
 
 let supabaseInstance = null;
 const getSupabase = async () => {
